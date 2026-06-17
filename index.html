@@ -1,0 +1,1703 @@
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./js/assets/img/BsSoft.ico" />
+    <title>Sales Portal</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ── Tokens light ── */
+      :root {
+        --bg: #ffffff;
+        --bg2: #f5f5f4;
+        --bg3: #eeede9;
+        --text: #1a1a18;
+        --text2: #5f5e5a;
+        --text3: #888780;
+        --border: rgba(0, 0, 0, 0.12);
+        --border2: rgba(0, 0, 0, 0.22);
+        --radius: 8px;
+        --radius-lg: 12px;
+        --brand: #1a56db;
+        --green-bg: #eaf3de;
+        --green-tx: #3b6d11;
+        --amber-bg: #faeeda;
+        --amber-tx: #854f0b;
+        --red-bg: #fcebeb;
+        --red-tx: #a32d2d;
+        --blue-bg: #e6f1fb;
+        --blue-tx: #185fa5;
+        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      /* ── Tokens dark ── */
+      [data-theme="dark"] {
+        --bg: #1a1a18;
+        --bg2: #232320;
+        --bg3: #2c2c2a;
+        --text: #f0eeea;
+        --text2: #b4b2a9;
+        --text3: #888780;
+        --border: rgba(255, 255, 255, 0.1);
+        --border2: rgba(255, 255, 255, 0.2);
+        --brand: #4d7fff;
+        --green-bg: #173404;
+        --green-tx: #c0dd97;
+        --amber-bg: #412402;
+        --amber-tx: #fac775;
+        --red-bg: #501313;
+        --red-tx: #f7c1c1;
+        --blue-bg: #042c53;
+        --blue-tx: #b5d4f4;
+      }
+
+      body {
+        font-family: var(--font);
+        background: var(--bg3);
+        color: var(--text);
+        min-height: 100vh;
+        font-size: 14px;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+
+      /* ── Header ── */
+      header {
+        background: var(--bg);
+        border-bottom: 0.5px solid var(--border);
+        padding: 0 1.75rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 54px;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        transition: background 0.2s;
+      }
+      .header-logo {
+        height: 30px;
+        display: flex;
+        align-items: center;
+      }
+      .header-logo img {
+        height: 30px;
+        width: auto;
+        object-fit: contain;
+      }
+      header h1 {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .header-sep {
+        width: 1px;
+        height: 20px;
+        background: var(--border);
+        margin: 0 4px;
+      }
+      header .subtitle {
+        font-size: 13px;
+        color: var(--text3);
+      }
+      .header-right {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* ── Theme toggle ── */
+      .theme-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius);
+        border: 0.5px solid var(--border2);
+        background: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        color: var(--text2);
+        transition: background 0.15s;
+      }
+      .theme-btn:hover {
+        background: var(--bg2);
+      }
+
+      /* ── User chip ── */
+      .user-chip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--bg2);
+        border: 0.5px solid var(--border);
+        border-radius: 99px;
+        padding: 3px 10px 3px 4px;
+      }
+      .user-chip .av {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--blue-bg);
+        color: var(--blue-tx);
+        font-size: 10px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .user-chip .uname {
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .btn-logout {
+        background: none;
+        border: 0.5px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 5px 11px;
+        font-size: 13px;
+        color: var(--text2);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.15s;
+      }
+      .btn-logout:hover {
+        background: var(--red-bg);
+        color: var(--red-tx);
+        border-color: var(--red-tx);
+      }
+
+      /* ── Layout ── */
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 1.5rem 1.75rem;
+      }
+
+      /* ── Tabs ── */
+      .tabs {
+        display: flex;
+        gap: 3px;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .tab {
+        padding: 8px 16px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--text2);
+        border-radius: var(--radius);
+        border: 0.5px solid transparent;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: none;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .tab.active {
+        background: var(--bg);
+        border-color: var(--border);
+        color: var(--text);
+        font-weight: 500;
+      }
+      .tab:hover:not(.active) {
+        background: var(--bg2);
+        color: var(--text);
+      }
+      .tab.admin-only {
+        display: none;
+      }
+
+      /* ── Leyenda ── */
+      .leyenda {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--text3);
+      }
+      .leyenda-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .leyenda-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ── Card ── */
+      .card {
+        background: var(--bg);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        transition: background 0.2s;
+      }
+
+      /* ── Metrics ── */
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 10px;
+        margin-bottom: 1.25rem;
+      }
+      .metric {
+        background: var(--bg);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 18px;
+        transition:
+          box-shadow 0.15s,
+          background 0.2s;
+      }
+      .metric:hover {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      }
+      .metric-label {
+        font-size: 11px;
+        color: var(--text3);
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .metric-val {
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1;
+      }
+      .green {
+        color: var(--green-tx);
+      }
+      .amber {
+        color: var(--amber-tx);
+      }
+      .red {
+        color: var(--red-tx);
+      }
+
+      /* ── Toolbar ── */
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 0.75rem 1.1rem;
+        background: var(--bg2);
+        border-bottom: 0.5px solid var(--border);
+        align-items: center;
+        transition: background 0.2s;
+      }
+      .toolbar input,
+      .toolbar select {
+        font-size: 13px;
+        padding: 6px 10px;
+        border-radius: var(--radius);
+        border: 0.5px solid var(--border2);
+        background: var(--bg);
+        color: var(--text);
+        height: 34px;
+        outline: none;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .toolbar input {
+        width: 230px;
+      }
+      .toolbar input:focus,
+      .toolbar select:focus {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.12);
+      }
+      /* Date pickers */
+      .toolbar input[type="date"] {
+        width: 145px;
+        cursor: pointer;
+      }
+
+      /* ── Table ── */
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      thead tr {
+        background: var(--bg2);
+      }
+      th {
+        text-align: left;
+        font-weight: 500;
+        color: var(--text3);
+        border-bottom: 0.5px solid var(--border);
+        padding: 10px 13px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+      td {
+        padding: 11px 13px;
+        border-bottom: 0.5px solid var(--border);
+        vertical-align: middle;
+        color: var(--text);
+      }
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+      tbody tr {
+        transition: background 0.1s;
+      }
+      tbody tr:hover td {
+        background: var(--bg2);
+      }
+
+      /* ── Badges ── */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 3px 9px;
+        border-radius: 99px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .b-success {
+        background: var(--green-bg);
+        color: var(--green-tx);
+      }
+      .b-pending {
+        background: var(--amber-bg);
+        color: var(--amber-tx);
+      }
+      .b-error {
+        background: var(--red-bg);
+        color: var(--red-tx);
+      }
+      .b-info {
+        background: var(--blue-bg);
+        color: var(--blue-tx);
+      }
+
+      /* ── Log pills ── */
+      .lt {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: var(--radius);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .lt-error {
+        background: var(--red-bg);
+        color: var(--red-tx);
+      }
+      .lt-info {
+        background: var(--blue-bg);
+        color: var(--blue-tx);
+      }
+      .lt-warn {
+        background: var(--amber-bg);
+        color: var(--amber-tx);
+      }
+
+      /* ── Pagination ── */
+      .pagination {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 11px 13px;
+        font-size: 13px;
+        color: var(--text2);
+        justify-content: flex-end;
+        border-top: 0.5px solid var(--border);
+      }
+      .pagination button {
+        background: none;
+        border: 0.5px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 4px 10px;
+        cursor: pointer;
+        color: var(--text2);
+        font-size: 13px;
+      }
+      .pagination button:hover {
+        background: var(--bg2);
+      }
+      .pagination button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+
+      /* ── Botones pequeños ── */
+      .btn-sm {
+        background: none;
+        border: 0.5px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 5px 11px;
+        cursor: pointer;
+        font-size: 12px;
+        color: var(--text2);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.12s;
+      }
+      .btn-sm:hover {
+        background: var(--bg2);
+      }
+      .btn-sm.primary {
+        background: var(--brand);
+        color: #fff;
+        border-color: var(--brand);
+      }
+      .btn-sm.primary:hover {
+        opacity: 0.85;
+      }
+
+      /* ── MODAL ── */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(0, 0, 0, 0.5);
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--bg);
+        border: 0.5px solid var(--border2);
+        border-radius: var(--radius-lg);
+        padding: 0;
+        width: 100%;
+        max-height: 90vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: background 0.2s;
+      }
+      .modal-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.4rem;
+        border-bottom: 0.5px solid var(--border);
+        flex-shrink: 0;
+      }
+      .modal-head h3 {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .modal-head .sub {
+        font-size: 12px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+      .modal-close-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text3);
+        font-size: 24px;
+        line-height: 1;
+      }
+      .modal-close-btn:hover {
+        color: var(--text);
+      }
+      .modal-body {
+        overflow-y: auto;
+        padding: 1.4rem;
+        flex: 1;
+      }
+
+      /* ── Modal venta ── */
+      .modal-venta {
+        max-width: 640px;
+      }
+      .venta-header-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 1.25rem;
+      }
+      .venta-info-block {
+        background: var(--bg2);
+        border-radius: var(--radius);
+        padding: 11px 13px;
+        transition: background 0.2s;
+      }
+      .venta-info-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text3);
+        margin-bottom: 4px;
+      }
+      .venta-info-val {
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .venta-total-box {
+        background: var(--bg2);
+        border-radius: var(--radius);
+        padding: 13px 18px;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: background 0.2s;
+      }
+      .venta-total-label {
+        font-size: 13px;
+        color: var(--text2);
+      }
+      .venta-total-val {
+        font-size: 26px;
+        font-weight: 600;
+      }
+
+      /* ── Productos ── */
+      .productos-title {
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text3);
+        margin-bottom: 8px;
+      }
+      .productos-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .producto-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--bg2);
+        border-radius: var(--radius);
+        padding: 9px 13px;
+        border: 0.5px solid var(--border);
+        transition: background 0.2s;
+      }
+      .producto-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--blue-bg);
+        color: var(--blue-tx);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+      .producto-name {
+        font-size: 14px;
+        flex: 1;
+      }
+
+      /* ── Timeline ── */
+      .timeline {
+        margin-top: 1.25rem;
+      }
+      .timeline-title {
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text3);
+        margin-bottom: 10px;
+      }
+      .tl-item {
+        display: flex;
+        gap: 10px;
+        padding-bottom: 14px;
+      }
+      .tl-item:last-child {
+        padding-bottom: 0;
+      }
+      .tl-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 28px;
+        flex-shrink: 0;
+      }
+      .tl-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 3px;
+      }
+      .tl-line {
+        width: 1.5px;
+        flex: 1;
+        background: var(--border);
+        margin-top: 3px;
+      }
+      .tl-item:last-child .tl-line {
+        display: none;
+      }
+      .tl-content {
+        flex: 1;
+      }
+      .tl-msg {
+        font-size: 14px;
+        margin-bottom: 2px;
+      }
+      .tl-meta {
+        font-size: 12px;
+        color: var(--text3);
+      }
+
+      /* ── Modal log ── */
+      .modal-log {
+        max-width: 540px;
+      }
+      .log-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 0.5px solid var(--border);
+        font-size: 14px;
+      }
+      .log-row:last-child {
+        border-bottom: none;
+      }
+      .log-key {
+        color: var(--text3);
+        white-space: nowrap;
+        font-size: 12px;
+      }
+      .log-val {
+        text-align: right;
+        word-break: break-all;
+        max-width: 320px;
+      }
+      .mono {
+        font-family: "SF Mono", Consolas, monospace;
+        font-size: 12px;
+        color: var(--text2);
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+
+      /* ── Spinner / empty ── */
+      .empty {
+        text-align: center;
+        color: var(--text3);
+        padding: 3rem;
+        font-size: 14px;
+      }
+      .spinner {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--border2);
+        border-top-color: var(--brand);
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .loading-cell {
+        text-align: center;
+        padding: 2.5rem;
+      }
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+      .mono-sm {
+        font-family: "SF Mono", Consolas, monospace;
+        font-size: 12px;
+        color: var(--text2);
+      }
+      .err-msg {
+        max-width: 260px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--text2);
+      }
+
+      /* ── Date range separator ── */
+      .date-sep {
+        font-size: 12px;
+        color: var(--text3);
+      }
+
+      /* ── Clear filters btn ── */
+      .btn-clear {
+        background: none;
+        border: none;
+        font-size: 12px;
+        color: var(--text3);
+        cursor: pointer;
+        padding: 4px 6px;
+        border-radius: var(--radius);
+      }
+      .btn-clear:hover {
+        color: var(--red-tx);
+        background: var(--red-bg);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="header-logo">
+        <img
+          src="./js/assets/logo.png"
+          alt="BsSoftMap"
+          onerror="
+            this.style.display = 'none';
+            this.nextElementSibling.style.display = 'flex';
+          "
+          style="display: block"
+        />
+        <div
+          style="
+            display: none;
+            width: 28px;
+            height: 28px;
+            background: var(--brand);
+            border-radius: 6px;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <svg width="15" height="15" viewBox="0 0 22 22" fill="none">
+            <path
+              d="M4 11h14M11 4l7 7-7 7"
+              stroke="#fff"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+      <h1>Sales Portal</h1>
+      <div class="header-sep"></div>
+      <span class="subtitle">Sincronizador de Ventas</span>
+      <div class="header-right">
+        <!-- Theme toggle -->
+        <button class="theme-btn" id="theme-btn" title="Cambiar tema">
+          🌙
+        </button>
+        <div class="user-chip">
+          <div class="av" id="hdr-av">--</div>
+          <span class="uname" id="hdr-nombre">—</span>
+        </div>
+        <button class="btn-logout" id="btn-logout">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          Salir
+        </button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Tabs + Leyenda -->
+      <div class="tabs">
+        <button class="tab active" data-tab="ventas">🛒 Ventas</button>
+        <button class="tab admin-only" data-tab="logs" id="tab-logs">
+          🖥 Logs
+        </button>
+        <div class="leyenda" id="leyenda-ventas">
+          <span style="font-size: 11px; color: var(--text3); margin-right: 2px"
+            >Estados:</span
+          >
+          <span class="leyenda-item"
+            ><span
+              class="leyenda-dot"
+              style="background: var(--green-tx)"
+            ></span
+            >Enviado</span
+          >
+          <span class="leyenda-item"
+            ><span
+              class="leyenda-dot"
+              style="background: var(--amber-tx)"
+            ></span
+            >Pendiente</span
+          >
+          <span class="leyenda-item"
+            ><span class="leyenda-dot" style="background: var(--red-tx)"></span
+            >Con errores (≥4 intentos)</span
+          >
+        </div>
+        <div class="leyenda" id="leyenda-logs" style="display: none">
+          <span style="font-size: 11px; color: var(--text3); margin-right: 2px"
+            >Tipos:</span
+          >
+          <span class="leyenda-item"
+            ><span class="leyenda-dot" style="background: var(--blue-tx)"></span
+            >Info</span
+          >
+          <span class="leyenda-item"
+            ><span
+              class="leyenda-dot"
+              style="background: var(--amber-tx)"
+            ></span
+            >Warning</span
+          >
+          <span class="leyenda-item"
+            ><span class="leyenda-dot" style="background: var(--red-tx)"></span
+            >Error</span
+          >
+        </div>
+      </div>
+
+      <!-- ══ VENTAS ══ -->
+      <div class="panel active" id="panel-ventas">
+        <div class="metrics" id="metrics-ventas">
+          <div class="metric">
+            <div class="metric-label">Total ventas</div>
+            <div class="metric-val" id="mv-total">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Enviadas</div>
+            <div class="metric-val green" id="mv-env">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Pendientes</div>
+            <div class="metric-val amber" id="mv-pend">—</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <input
+              type="text"
+              id="v-search"
+              placeholder="Buscar por email, orden, cliente…"
+            />
+            <select id="v-estado">
+              <option value="">Todos los estados</option>
+              <option value="1">✅ Enviado</option>
+              <option value="0">⏳ Pendiente</option>
+            </select>
+            <span class="date-sep">Desde</span>
+            <input type="date" id="v-desde" />
+            <span class="date-sep">hasta</span>
+            <input type="date" id="v-hasta" />
+            <button class="btn-clear" id="v-clear" title="Limpiar filtros">
+              ✕ Limpiar
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 6px"></th>
+                  <th>Orden ID</th>
+                  <th>Numero Comprobante</th>
+                  <th>Cliente</th>
+                  <th style="width: 170px">Productos</th>
+                  <th>Total</th>
+                  <th>Fecha orden</th>
+                  <th>Estado</th>
+                  <th>Intentos</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="tb-ventas">
+                <tr>
+                  <td colspan="9" class="loading-cell">
+                    <span class="spinner"></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination" id="pg-ventas"></div>
+        </div>
+      </div>
+
+      <!-- ══ LOGS ══ -->
+      <div class="panel" id="panel-logs">
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Total registros</div>
+            <div class="metric-val" id="ml-total">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Errores</div>
+            <div class="metric-val red" id="ml-err">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Info</div>
+            <div class="metric-val" id="ml-info">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Warnings</div>
+            <div class="metric-val amber" id="ml-warn">—</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <input
+              type="text"
+              id="l-search"
+              placeholder="Buscar en mensajes, orden, email…"
+            />
+            <select id="l-tipo">
+              <option value="">Todos los tipos</option>
+              <option value="ERROR">🔴 Error</option>
+              <option value="INFO">🔵 Info</option>
+              <option value="WARN">🟡 Warning</option>
+            </select>
+            <span class="date-sep">Desde</span>
+            <input type="date" id="l-desde" />
+            <span class="date-sep">hasta</span>
+            <input type="date" id="l-hasta" />
+            <button class="btn-clear" id="l-clear" title="Limpiar filtros">
+              ✕ Limpiar
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Fecha</th>
+                  <th>Tipo</th>
+                  <th>Comprobante</th>
+                  <th>Cliente</th>
+                  <th>Total</th>
+                  <th>Orden</th>
+                  <th>Mensaje</th>
+                  <th>HTTP</th>
+                  <th>Intento</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="tb-logs">
+                <tr>
+                  <td colspan="7" class="loading-cell">
+                    <span class="spinner"></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination" id="pg-logs"></div>
+        </div>
+      </div>
+    </div>
+    <!-- /container -->
+
+    <!-- Modal venta -->
+    <div class="modal-overlay" id="modal-venta">
+      <div class="modal modal-venta">
+        <div class="modal-head">
+          <div>
+            <h3 id="mv-title">Detalle de venta</h3>
+            <div class="sub" id="mv-sub"></div>
+          </div>
+          <button class="modal-close-btn" data-close="modal-venta">×</button>
+        </div>
+        <div class="modal-body" id="mv-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal log -->
+    <div class="modal-overlay" id="modal-log">
+      <div class="modal modal-log">
+        <div class="modal-head">
+          <div>
+            <h3 id="ml-title">Detalle del log</h3>
+            <div class="sub" id="ml-sub"></div>
+          </div>
+          <button class="modal-close-btn" data-close="modal-log">×</button>
+        </div>
+        <div class="modal-body" id="ml-body"></div>
+      </div>
+    </div>
+
+    <script src="./js/api/URL.js"></script>
+    <script>
+      "use strict";
+
+      // ── Config ──────────────────────────────────────────────────────────────────
+      const API = localUrlPath();
+      const PAGE_SIZE = 10;
+
+      // ── Auth guard ───────────────────────────────────────────────────────────────
+      const token = sessionStorage.getItem("sp_token");
+      const nombre = sessionStorage.getItem("sp_nombre") || "";
+      const user = sessionStorage.getItem("sp_user") || "";
+      const rol = sessionStorage.getItem("sp_rol") || "";
+
+      if (!token) window.location.href = "login.html";
+
+      // ── Header ───────────────────────────────────────────────────────────────────
+      const iniciales =
+        nombre
+          .trim()
+          .split(" ")
+          .map((w) => w[0])
+          .slice(0, 2)
+          .join("")
+          .toUpperCase() || "?";
+      document.getElementById("hdr-av").textContent = iniciales;
+      document.getElementById("hdr-nombre").textContent = nombre || user;
+
+      // Solo Admin ve la pestaña de Logs
+      if (user === "Admin") {
+        document.querySelectorAll(".admin-only").forEach((el) => {
+          el.style.display = "flex";
+        });
+      }
+
+      document.getElementById("btn-logout").addEventListener("click", () => {
+        sessionStorage.clear();
+        window.location.href = "login.html";
+      });
+
+      // ── Theme ────────────────────────────────────────────────────────────────────
+      const html = document.documentElement;
+      const themeBtn = document.getElementById("theme-btn");
+      const saved = localStorage.getItem("sp_theme") || "light";
+      applyTheme(saved);
+
+      function applyTheme(t) {
+        html.setAttribute("data-theme", t);
+        themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+        themeBtn.title = t === "dark" ? "Modo claro" : "Modo oscuro";
+        localStorage.setItem("sp_theme", t);
+      }
+      themeBtn.addEventListener("click", () => {
+        applyTheme(
+          html.getAttribute("data-theme") === "dark" ? "light" : "dark",
+        );
+      });
+
+      // ── State ────────────────────────────────────────────────────────────────────
+      const state = {
+        ventas: { page: 1, search: "", enviado: "", desde: "", hasta: "" },
+        logs: { page: 1, search: "", tipo: "", desde: "", hasta: "" },
+      };
+
+      // ── Helpers ──────────────────────────────────────────────────────────────────
+      const fmt = (n) => "S/ " + Number(n).toFixed(2);
+      const esc = (s) =>
+        (s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      let debTimer;
+      const debounce = (fn, ms = 350) => {
+        clearTimeout(debTimer);
+        debTimer = setTimeout(fn, ms);
+      };
+
+      // ── Fetch con JWT ─────────────────────────────────────────────────────────────
+      async function apiFetch(path) {
+        try {
+          const r = await fetch(API + path, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (r.status === 401) {
+            sessionStorage.clear();
+            window.location.href = "login.html";
+            return null;
+          }
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return await r.json();
+        } catch (e) {
+          console.error("API error:", e);
+          return null;
+        }
+      }
+
+      // ── Pagination ────────────────────────────────────────────────────────────────
+      function renderPag(id, data, cb) {
+        const el = document.getElementById(id);
+        if (!data) {
+          el.innerHTML = "";
+          return;
+        }
+        const { page, totalPages, totalCount } = data;
+        el.innerHTML = `
+        <span style="color:var(--text3);margin-right:8px">${totalCount} registro${totalCount !== 1 ? "s" : ""}</span>
+        <button ${page <= 1 ? "disabled" : ""} data-p="${page - 1}">‹ Anterior</button>
+        <span style="padding:0 4px">${page} / ${totalPages || 1}</span>
+        <button ${page >= totalPages ? "disabled" : ""} data-p="${page + 1}">Siguiente ›</button>`;
+        el.querySelectorAll("button[data-p]").forEach((b) =>
+          b.addEventListener("click", () => cb(+b.dataset.p)),
+        );
+      }
+
+      // ══ VENTAS ═══════════════════════════════════════════════════════════════════
+      async function loadVentasMetricas() {
+        const d = await apiFetch("ventas/metricas");
+        if (!d) return;
+        document.getElementById("mv-total").textContent = d.totalVentas;
+        document.getElementById("mv-env").textContent = d.enviadas;
+        document.getElementById("mv-pend").textContent = d.pendientes;
+      }
+
+      let ventasCache = [];
+
+      async function loadVentas() {
+        const s = state.ventas;
+        const q = new URLSearchParams({ page: s.page, pageSize: PAGE_SIZE });
+        if (s.search) q.set("search", s.search);
+        if (s.enviado !== "") q.set("enviado", s.enviado);
+        if (s.desde) q.set("desde", s.desde);
+        if (s.hasta) q.set("hasta", s.hasta);
+
+        const d = await apiFetch(`ventas?${q}`);
+        const tb = document.getElementById("tb-ventas");
+
+        if (!d || !d.items.length) {
+          tb.innerHTML = `<tr><td colspan="9" class="empty">Sin resultados para esta búsqueda</td></tr>`;
+          renderPag("pg-ventas", null, () => {});
+          return;
+        }
+
+        ventasCache = d.items;
+
+        const barColor = (v) =>
+          v.enviado
+            ? "var(--green-tx)"
+            : v.intentos >= 4
+              ? "var(--red-tx)"
+              : "var(--amber-tx)";
+
+        const productosPreview = (str) => {
+          if (!str) return '<span style="color:var(--text3)">—</span>';
+          const items = str
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const label = esc(items[0] || "—");
+          return items.length > 1
+            ? `<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:150px">${label}</span>
+             <span class="badge b-info" style="margin-top:2px;font-size:10px">+${items.length - 1} más</span>`
+            : `<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:150px">${label}</span>`;
+        };
+
+        tb.innerHTML = d.items
+          .map(
+            (v, i) => `
+        <tr>
+          <td style="padding-left:8px;width:6px">
+            <div style="width:3px;height:30px;border-radius:99px;background:${barColor(v)}"></div>
+          </td>
+    <td>
+    <span class="mono-sm">${(state.ventas.page - 1) * PAGE_SIZE + i + 1}</span>
+  </td>  <td><span class="mono-sm">${esc(v.numeroComprobante)}</span></td>
+          <td>
+            <div style="font-weight:600;font-size:14px">${esc(v.nombreCompleto?.trim() || "—")}</div>
+            <div style="font-size:12px;color:var(--text3)">${esc(v.email)}</div>
+          </td>
+          <td style="width:170px;max-width:170px;overflow:hidden">${productosPreview(v.productsPurchased)}</td>
+          <td style="font-weight:600">${fmt(v.orderTotal)}</td>
+          <td>${v.orderDate}</td>
+          <td>
+            <span class="badge ${v.enviado ? "b-success" : v.intentos >= 4 ? "b-error" : "b-pending"}">
+              ${v.enviado ? "✓ Enviado" : v.intentos >= 4 ? "✗ Error" : "⏳ Pendiente"}
+            </span>
+          </td>
+          <td style="text-align:center">
+            ${
+              v.intentos > 1
+                ? `<span class="badge ${v.intentos >= 4 ? "b-error" : "b-pending"}">${v.intentos}</span>`
+                : `<span style="color:var(--text3)">${v.intentos}</span>`
+            }
+          </td>
+          <td>
+            <button class="btn-sm primary" data-venta="${v.idWebhookVenta}">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Ver
+            </button>
+          </td>
+        </tr>`,
+          )
+          .join("");
+
+        tb.querySelectorAll("button[data-venta]").forEach((btn) =>
+          btn.addEventListener("click", () =>
+            openVentaModal(+btn.dataset.venta),
+          ),
+        );
+
+        renderPag("pg-ventas", d, (p) => {
+          state.ventas.page = p;
+          loadVentas();
+        });
+      }
+
+      // ── Modal detalle venta ───────────────────────────────────────────────────────
+      async function openVentaModal(id) {
+        const v = ventasCache.find((x) => x.idWebhookVenta === id);
+
+        document.getElementById("mv-title").textContent =
+          `Orden ${v?.orderId || "#" + id}`;
+        document.getElementById("mv-sub").textContent = v
+          ? `${v.nombreCompleto?.trim() || v.email} · ${v.orderDate}`
+          : "";
+        document.getElementById("mv-body").innerHTML =
+          `<div class="loading-cell"><span class="spinner"></span></div>`;
+        openModal("modal-venta");
+
+        const logs = await apiFetch(
+          `logs?search=${encodeURIComponent(v?.orderId || id)}&pageSize=50`,
+        );
+
+        const productos = (v?.productsPurchased || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const estadoClass = v?.enviado
+          ? "b-success"
+          : v?.intentos >= 4
+            ? "b-error"
+            : "b-pending";
+        const estadoLabel = v?.enviado
+          ? "✓ Enviado"
+          : v?.intentos >= 4
+            ? "✗ Con errores"
+            : "⏳ Pendiente";
+
+        const timelineItems =
+          logs?.items
+            ?.map((l) => {
+              const dotColor =
+                l.tipoLog === "ERROR"
+                  ? "var(--red-tx)"
+                  : l.tipoLog === "WARN"
+                    ? "var(--amber-tx)"
+                    : "var(--blue-tx)";
+              return `
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-dot" style="background:${dotColor}"></div>
+              <div class="tl-line"></div>
+            </div>
+            <div class="tl-content">
+              <div class="tl-msg">
+                <span class="lt lt-${l.tipoLog.toLowerCase()}" style="margin-right:6px">${l.tipoLog}</span>
+                ${esc(l.mensaje)}
+              </div>
+              <div class="tl-meta">${l.fechaLog} · Intento #${l.numeroIntento}${l.httpStatus ? " · HTTP " + l.httpStatus : ""}</div>
+              ${l.detalle ? `<div class="mono" style="margin-top:4px;font-size:11px;color:var(--text3)">${esc(l.detalle)}</div>` : ""}
+            </div>
+          </div>`;
+            })
+            .join("") ||
+          '<div style="color:var(--text3);font-size:14px;padding:4px 0">Sin registros de log para esta orden.</div>';
+
+        document.getElementById("mv-body").innerHTML = `  
+        <div class="venta-header-info">
+        <div class="venta-info-block">
+            <div class="venta-info-label">Estado</div>
+            <div class="venta-info-val"><span class="badge ${estadoClass}">${estadoLabel}</span></div>
+          </div>
+            
+          <div class="venta-info-block">
+            <div class="venta-info-label">Numero Comprobante</div>
+            <div class="venta-info-val">${esc(v?.numeroComprobante?.trim() || "—")}</div>
+          </div>
+          <div class="venta-info-block">
+            <div class="venta-info-label">Cliente</div>
+            <div class="venta-info-val">${esc(v?.nombreCompleto?.trim() || "—")}</div>
+          </div>
+          <div class="venta-info-block">
+            <div class="venta-info-label">Email</div>
+            <div class="venta-info-val" style="font-size:13px">${esc(v?.email || "—")}</div>
+          </div>
+          <div class="venta-info-block">
+            <div class="venta-info-label">Teléfono</div>
+            <div class="venta-info-val">${esc(v?.telefono || "—")}</div>
+          </div>
+          <div class="venta-info-block">
+            <div class="venta-info-label">Fecha de orden</div>
+            <div class="venta-info-val">${v?.orderDate || "—"}</div>
+          </div>
+          ${
+            v?.fechaEnvio
+              ? `
+          <div class="venta-info-block" style="grid-column:1/-1">
+            <div class="venta-info-label">Fecha de envío webhook</div>
+            <div class="venta-info-val">${v.fechaEnvio}</div>
+          </div>`
+              : ""
+          }
+        </div>
+
+        <div class="venta-total-box">
+          <div>
+            <div class="venta-total-label">Total de la orden</div>
+            ${v?.intentos > 1 ? `<div style="font-size:12px;color:var(--text3);margin-top:2px">${v.intentos} intento(s) de envío</div>` : ""}
+          </div>
+          <div class="venta-total-val">${fmt(v?.orderTotal || 0)}</div>
+        </div>
+
+        <div class="productos-title">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;vertical-align:-1px"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Productos (${productos.length})
+        </div>
+        <div class="productos-list">
+          ${
+            productos.length
+              ? productos
+                  .map(
+                    (p, i) => `
+                <div class="producto-item">
+                  <div class="producto-num">${i + 1}</div>
+                  <div class="producto-name">${esc(p)}</div>
+                </div>`,
+                  )
+                  .join("")
+              : '<div style="color:var(--text3);font-size:14px;padding:8px 0">Sin detalle de productos.</div>'
+          }
+        </div>
+
+        ${
+          v?.error
+            ? `
+        <div style="margin-top:1.25rem;background:var(--red-bg);border-radius:var(--radius);padding:11px 14px;font-size:13px;color:var(--red-tx)">
+          <div style="font-weight:600;margin-bottom:3px">Último error registrado</div>
+          <div class="mono">${esc(v.error)}</div>
+        </div>`
+            : ""
+        }
+`;
+      }
+
+      // ══ LOGS ══════════════════════════════════════════════════════════════════════
+      async function loadLogsMetricas() {
+        const d = await apiFetch("logs/metricas");
+        if (!d) return;
+        document.getElementById("ml-total").textContent = d.totalRegistros;
+        document.getElementById("ml-err").textContent = d.errores;
+        document.getElementById("ml-info").textContent = d.info;
+        document.getElementById("ml-warn").textContent = d.warnings;
+      }
+
+      let logsCache = [];
+
+      async function loadLogs() {
+        const s = state.logs;
+        const q = new URLSearchParams({ page: s.page, pageSize: PAGE_SIZE });
+        if (s.search) q.set("search", s.search);
+        if (s.tipo) q.set("tipoLog", s.tipo);
+        if (s.desde) q.set("desde", s.desde);
+        if (s.hasta) q.set("hasta", s.hasta);
+
+        const d = await apiFetch(`logs?${q}`);
+        const tb = document.getElementById("tb-logs");
+
+        if (!d || !d.items.length) {
+          tb.innerHTML = `<tr><td colspan="7" class="empty">Sin resultados</td></tr>`;
+          renderPag("pg-logs", null, () => {});
+          logsCache = [];
+          return;
+        }
+        logsCache = d.items;
+
+        tb.innerHTML = d.items
+          .map(
+            (l) => `
+<tr>
+  <td>
+    <span class="mono-sm">${l.idLog}</span>
+  </td>
+
+  <td>
+    <span class="mono-sm">${l.fechaLog}</span>
+  </td>
+
+  <td>
+    <span class="lt lt-${l.tipoLog.toLowerCase()}">
+      ${l.tipoLog}
+    </span>
+  </td>
+
+  <td>${esc(l.numeroComprobante || "—")}</td>
+
+  <td>${esc(l.nombreCompleto || "—")}</td>
+
+  <td>${fmt(l.total || 0)}</td>
+
+  <td>
+    <span class="mono-sm">${esc(l.orderId || "—")}</span>
+  </td>
+
+  <td>
+    <span class="err-msg" title="${esc(l.mensaje)}">
+      ${esc(l.mensaje)}
+    </span>
+  </td>
+
+  <td style="text-align:center">
+    ${
+      l.httpStatus
+        ? `<span class="badge ${l.httpStatus === 200 ? "b-success" : "b-error"}">${l.httpStatus}</span>`
+        : "—"
+    }
+  </td>
+
+  <td style="text-align:center">
+    ${l.numeroIntento}
+  </td>
+
+  <td>
+    <button class="btn-sm" data-lid="${l.idLog}">
+      Ver ↗
+    </button>
+  </td>
+</tr>`,
+          )
+          .join("");
+
+        tb.querySelectorAll("button[data-lid]").forEach((btn) =>
+          btn.addEventListener("click", () => openLogModal(+btn.dataset.lid)),
+        );
+
+        renderPag("pg-logs", d, (p) => {
+          state.logs.page = p;
+          loadLogs();
+        });
+      }
+
+      async function openLogModal(idLog) {
+        const log = logsCache.find((x) => x.idLog === idLog);
+
+        if (!log) return;
+
+        document.getElementById("ml-title").textContent = `Log #${log.idLog}`;
+
+        document.getElementById("ml-sub").textContent =
+          `${log.fechaLog} · ${log.tipoLog}`;
+
+        document.getElementById("ml-body").innerHTML = `
+    <div class="venta-header-info">
+
+      <div class="venta-info-block">
+        <div class="venta-info-label">Order ID</div>
+        <div class="venta-info-val">${esc(log.orderId || "—")}</div>
+      </div>
+
+      <div class="venta-info-block">
+        <div class="venta-info-label">Comprobante</div>
+        <div class="venta-info-val">${esc(log.numeroComprobante || "—")}</div>
+      </div>
+
+      <div class="venta-info-block">
+        <div class="venta-info-label">Cliente</div>
+        <div class="venta-info-val">${esc(log.nombreCompleto || "—")}</div>
+      </div>
+
+      <div class="venta-info-block">
+        <div class="venta-info-label">Email</div>
+        <div class="venta-info-val">${esc(log.email || "—")}</div>
+      </div>
+
+      <div class="venta-info-block">
+        <div class="venta-info-label">Total</div>
+        <div class="venta-info-val">${fmt(log.total || 0)}</div>
+      </div>
+
+      <div class="venta-info-block">
+        <div class="venta-info-label">Intento</div>
+        <div class="venta-info-val">${log.numeroIntento}</div>
+      </div>
+
+      ${
+        log.httpStatus
+          ? `
+      <div class="venta-info-block">
+        <div class="venta-info-label">HTTP Status</div>
+        <div class="venta-info-val">${log.httpStatus}</div>
+      </div>`
+          : ""
+      }
+
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="venta-info-label">Mensaje</div>
+      <div class="venta-info-val">
+        ${esc(log.mensaje || "—")}
+      </div>
+    </div>
+
+    ${
+      log.detalle
+        ? `
+      <div style="margin-top:16px">
+        <div class="venta-info-label">Detalle</div>
+        <pre class="mono">${esc(log.detalle)}</pre>
+      </div>`
+        : ""
+    }
+  `;
+
+        openModal("modal-log");
+      }
+      // ── Modal helpers ─────────────────────────────────────────────────────────────
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      document
+        .querySelectorAll("[data-close]")
+        .forEach((btn) =>
+          btn.addEventListener("click", () => closeModal(btn.dataset.close)),
+        );
+      document.querySelectorAll(".modal-overlay").forEach((o) =>
+        o.addEventListener("click", (e) => {
+          if (e.target === o) o.classList.remove("open");
+        }),
+      );
+
+      // ── Tabs ─────────────────────────────────────────────────────────────────────
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab,.panel")
+            .forEach((el) => el.classList.remove("active"));
+          tab.classList.add("active");
+          document
+            .getElementById("panel-" + tab.dataset.tab)
+            .classList.add("active");
+          document.getElementById("leyenda-ventas").style.display =
+            tab.dataset.tab === "ventas" ? "flex" : "none";
+          document.getElementById("leyenda-logs").style.display =
+            tab.dataset.tab === "logs" ? "flex" : "none";
+        });
+      });
+
+      // ── Filters ventas ────────────────────────────────────────────────────────────
+      document.getElementById("v-search").addEventListener("input", (e) =>
+        debounce(() => {
+          state.ventas.search = e.target.value;
+          state.ventas.page = 1;
+          loadVentas();
+        }),
+      );
+      document.getElementById("v-estado").addEventListener("change", (e) => {
+        state.ventas.enviado = e.target.value;
+        state.ventas.page = 1;
+        loadVentas();
+      });
+      document.getElementById("v-desde").addEventListener("change", (e) => {
+        state.ventas.desde = e.target.value;
+        state.ventas.page = 1;
+        loadVentas();
+      });
+      document.getElementById("v-hasta").addEventListener("change", (e) => {
+        state.ventas.hasta = e.target.value;
+        state.ventas.page = 1;
+        loadVentas();
+      });
+      document.getElementById("v-clear").addEventListener("click", () => {
+        state.ventas = {
+          page: 1,
+          search: "",
+          enviado: "",
+          desde: "",
+          hasta: "",
+        };
+        document.getElementById("v-search").value = "";
+        document.getElementById("v-estado").value = "";
+        document.getElementById("v-desde").value = "";
+        document.getElementById("v-hasta").value = "";
+        loadVentas();
+      });
+
+      // ── Filters logs ──────────────────────────────────────────────────────────────
+      document.getElementById("l-search").addEventListener("input", (e) =>
+        debounce(() => {
+          state.logs.search = e.target.value;
+          state.logs.page = 1;
+          loadLogs();
+        }),
+      );
+      document.getElementById("l-tipo").addEventListener("change", (e) => {
+        state.logs.tipo = e.target.value;
+        state.logs.page = 1;
+        loadLogs();
+      });
+      document.getElementById("l-desde").addEventListener("change", (e) => {
+        state.logs.desde = e.target.value;
+        state.logs.page = 1;
+        loadLogs();
+      });
+      document.getElementById("l-hasta").addEventListener("change", (e) => {
+        state.logs.hasta = e.target.value;
+        state.logs.page = 1;
+        loadLogs();
+      });
+      document.getElementById("l-clear").addEventListener("click", () => {
+        state.logs = { page: 1, search: "", tipo: "", desde: "", hasta: "" };
+        document.getElementById("l-search").value = "";
+        document.getElementById("l-tipo").value = "";
+        document.getElementById("l-desde").value = "";
+        document.getElementById("l-hasta").value = "";
+        loadLogs();
+      });
+
+      // ── Init ──────────────────────────────────────────────────────────────────────
+      loadVentasMetricas();
+      loadVentas();
+      if (user === "Admin") {
+        loadLogsMetricas();
+        loadLogs();
+      }
+    </script>
+  </body>
+</html>
